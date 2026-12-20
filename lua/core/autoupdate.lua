@@ -1,4 +1,24 @@
 local dir = vim.fn.stdpath("config")
+local interval = 6 * 60 * 60
+local stamp = vim.fn.stdpath("state") .. "/custom-nvim-autoupdate"
+
+local function due()
+  local f = io.open(stamp, "r")
+  local last = f and tonumber(f:read("*l")) or 0
+  if f then
+    f:close()
+  end
+  return os.time() - last >= interval
+end
+
+local function mark()
+  vim.fn.mkdir(vim.fn.fnamemodify(stamp, ":h"), "p")
+  local f = io.open(stamp, "w")
+  if f then
+    f:write(os.time())
+    f:close()
+  end
+end
 
 local function git(args, on_done)
   vim.system(vim.list_extend({ "git", "-C", dir }, args), {
@@ -25,9 +45,10 @@ local function update()
       return
     end
     git({ "status", "--porcelain", "--untracked-files=no" }, function(ok2, dirty)
-      if not ok2 or dirty ~= "" then
+      if not ok2 or dirty ~= "" or not due() then
         return
       end
+      mark()
       git({ "rev-parse", "HEAD" }, function(_, before)
         git({ "pull", "--ff-only", "--quiet" }, function(ok3)
           if not ok3 then
