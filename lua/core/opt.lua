@@ -15,7 +15,18 @@ opt.listchars:append({
 -- Enable 24-bit RGB color (required by bufferline and modern colorschemes).
 opt.termguicolors = true
 
-opt.clipboard = "unnamedplus" -- install xclip
+opt.clipboard = "unnamedplus"
+if vim.env.SSH_TTY and not vim.env.DISPLAY and not vim.env.WAYLAND_DISPLAY then
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste()
+    return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+  end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
 opt.cursorline = true
 opt.cursorlineopt = "number"
 
