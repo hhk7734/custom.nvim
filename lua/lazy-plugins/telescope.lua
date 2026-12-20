@@ -9,7 +9,6 @@ return {
   cmd = { "Telescope" },
 
   keys = {
-    { "<C-p>", "<cmd>Telescope find_files<CR>", desc = "Find files" },
     { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Find files" },
     {
       "<leader>fa",
