@@ -35,6 +35,7 @@ return {
       width = 30,
       mappings = {
         ["<C-b>"] = "none",
+        ["<space>"] = "none",
       },
     },
     filesystem = {
