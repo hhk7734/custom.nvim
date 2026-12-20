@@ -24,3 +24,24 @@ map("v", "<C-_>", "gc", { remap = true, desc = "toggle comment" })
 
 -- toggle soft line wrap
 map("n", "<leader>w", "<cmd>set wrap!<CR>", { desc = "toggle line wrap" })
+
+-- Korean IME command-line aliases (only at the start of `:` commands)
+local ko_cmd_aliases = {
+  ["ㅂ"] = "q",
+  ["ㅂㅁ"] = "qa",
+  ["ㅈ"] = "w",
+  ["ㅈㅂ"] = "wq",
+  ["ㅈㅂㅁ"] = "wqa",
+  ["ㄷ"] = "e",
+  ["ㅠㅇ"] = "bd",
+  ["ㅌ"] = "x",
+}
+
+for ko, en in pairs(ko_cmd_aliases) do
+  map("ca", ko, function()
+    if vim.fn.getcmdtype() == ":" and vim.fn.getcmdline() == ko then
+      return en
+    end
+    return ko
+  end, { expr = true })
+end
