@@ -16,13 +16,26 @@ return {
 
   keys = {
     { "<C-b>", "<cmd>Neotree toggle<CR>", desc = "Toggle file explorer" },
-    { "<leader>e", "<cmd>Neotree toggle<CR>", desc = "Toggle file explorer" },
+    {
+      "<leader>e",
+      function()
+        if vim.bo.filetype == "neo-tree" then
+          vim.cmd.wincmd("p")
+        else
+          vim.cmd("Neotree focus")
+        end
+      end,
+      desc = "Focus file explorer / editor",
+    },
   },
 
   opts = {
     close_if_last_window = true,
     window = {
       width = 30,
+      mappings = {
+        ["<C-b>"] = "none",
+      },
     },
     filesystem = {
       follow_current_file = {
