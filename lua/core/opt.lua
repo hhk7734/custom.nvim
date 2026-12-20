@@ -24,8 +24,6 @@ opt.shiftwidth = 4
 
 opt.keymodel = { "startsel" }
 
-opt.autochdir = true
-
 -- Numbers
 opt.number = true
 opt.numberwidth = 2
