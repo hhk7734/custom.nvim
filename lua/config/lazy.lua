@@ -29,6 +29,8 @@ require("lazy").setup({
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "github_dark_default" } },
 
+  rocks = { enabled = false },
+
   ui = {
     icons = {
       ft = "",

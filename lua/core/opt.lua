@@ -43,3 +43,7 @@ opt.showcmd = false
 
 -- Keep text stable when panels open/close at the bottom.
 opt.splitkeep = "screen"
+
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
