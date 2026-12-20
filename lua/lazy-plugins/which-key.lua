@@ -6,7 +6,9 @@ return {
 
   opts = {
     spec = {
+      { "<leader>b", group = "Buffers" },
       { "<leader>f", group = "Find" },
+      { "<leader>h", group = "Git Hunk" },
       { "<leader>s", group = "Search & Replace" },
     },
   },
