@@ -40,12 +40,15 @@ local function notify(msg, level)
 end
 
 local function update()
+  if not due() then
+    return
+  end
   git({ "symbolic-ref", "--short", "HEAD" }, function(ok, branch)
     if not ok or branch ~= "main" then
       return
     end
     git({ "status", "--porcelain", "--untracked-files=no" }, function(ok2, dirty)
-      if not ok2 or dirty ~= "" or not due() then
+      if not ok2 or dirty ~= "" then
         return
       end
       mark()
