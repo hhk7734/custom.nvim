@@ -28,6 +28,7 @@ opt.keymodel = { "startsel" }
 opt.number = true
 opt.numberwidth = 2
 opt.ruler = false
+opt.showcmd = false
 
 -- Keep text stable when panels open/close at the bottom.
 opt.splitkeep = "screen"
