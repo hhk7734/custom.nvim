@@ -28,7 +28,6 @@ if vim.env.SSH_TTY and not vim.env.DISPLAY and not vim.env.WAYLAND_DISPLAY then
   }
 end
 opt.cursorline = true
-opt.cursorlineopt = "number"
 
 opt.tabstop = 4
 opt.shiftwidth = 4
