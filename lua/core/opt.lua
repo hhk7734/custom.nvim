@@ -29,6 +29,9 @@ if vim.env.SSH_TTY and not vim.env.DISPLAY and not vim.env.WAYLAND_DISPLAY then
 end
 opt.cursorline = true
 
+opt.ignorecase = true
+opt.smartcase = true
+
 opt.tabstop = 4
 opt.shiftwidth = 4
 
